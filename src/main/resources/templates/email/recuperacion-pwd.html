@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        .container { font-family: sans-serif; max-width: 600px; margin: auto; border: 1px solid #eee; padding: 20px; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; }
+        .footer { font-size: 12px; color: #888; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Hola, <span th:text="${nombre}">Usuario</span></h2>
+        <p>Has solicitado restablecer tu contraseña para acceder al sistema.</p>
+        <p>Tu código de seguridad es:</p>
+        <h1 style="letter-spacing: 10px; text-align: center;" th:text="${token}">000000</h1>
+        <p>Este código es de <strong>un solo uso</strong> y expirará en 15 minutos.</p>
+        <p>Si no solicitaste este cambio, puedes ignorar este mensaje.</p>
+        <div class="footer">
+            <p>Hub de Gestión- Sistema Automatizado</p>
+        </div>
+    </div>
+</body>
+</html>

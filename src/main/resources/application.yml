@@ -1,0 +1,59 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: demo-auth-api
+  mongodb:
+    uri: mongodb://root:mongodb@localhost:27017/demo?authSource=admin
+    host: localhost
+    port: 27017
+    database: demo
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: correo@gmail.com
+    password: contraseña #Debes generar una "Contraseña de Aplicación" (App Password) en tu cuenta de Google (Seguridad > Verificación en 2 pasos > Contraseñas de aplicaciones).
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+logging:
+  level:
+    org:
+      springframework:
+        data:
+          mongodb:
+            core:
+              MongoTemplate: TRACE
+      mongodb:
+        driver:
+          protocol:
+            command: TRACE
+  
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+#        include: health,info,metrics,env
+  metrics:
+    tags:
+      application: demo-auth-api
+
+# Clave alfanumerica de 80 caracteres
+jwt:
+  secret: 5d8f2a1c9e4b703f8216d5a94c0e3b716294d5f0e3a1c8b726d5f0a94e3b1c72839405d6f1a2b3c4
+  expiration: 900000 #15 minutos en milisegundos
+  refreshExpiration: 7776000 #9 dias en segundos
+    
+
+google:
+  client:
+    id: tu-id-aqui.apps.googleusercontent.com
